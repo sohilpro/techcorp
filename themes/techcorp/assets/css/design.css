@@ -635,3 +635,109 @@ html:has(dialog[open]) { overflow: hidden; }
 	transition: transform .4s var(--ease), background .3s;
 }
 .cs-next:hover .cs-next__arrow { background: var(--grad); transform: translate(-4px, -4px); }
+
+/* ---------- 18. Creator credit ---------- */
+
+/* بج شناور */
+.creator-badge {
+	position: fixed; inset-block-end: 1.25rem; inset-inline-end: 1.25rem; z-index: 90;
+	display: flex; align-items: center; gap: .25rem; padding: .4rem;
+	background: var(--glass); border: 1px solid var(--glass-border); border-radius: 999px;
+	backdrop-filter: blur(18px) saturate(1.6); box-shadow: 0 20px 50px -18px rgba(2, 6, 23, .6);
+	opacity: 0; transform: translateY(160%); pointer-events: none;
+	transition: transform .7s var(--ease), opacity .5s;
+}
+.creator-badge.is-shown { opacity: 1; transform: none; pointer-events: auto; }
+.creator-badge.is-away { opacity: 0; transform: translateY(160%); pointer-events: none; }
+.creator-badge.is-hidden { display: none; }
+
+.creator-badge__main { display: flex; align-items: center; gap: .75rem; padding-inline-end: .35rem; color: var(--ink); }
+.creator-badge__avatar {
+	display: grid; place-items: center; flex-shrink: 0; width: 42px; height: 42px; font-weight: 900; color: #fff;
+	background: var(--grad); border-radius: 50%; box-shadow: 0 0 0 3px var(--card);
+}
+.creator-badge__text { display: grid; line-height: 1.35; }
+.creator-badge__text small { font-size: .7rem; color: var(--color-muted); }
+.creator-badge__text strong { font-size: .95rem; font-weight: 800; }
+
+.creator-badge__tg {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    box-sizing: border-box;
+    padding: 0;
+    gap: 0;
+    color: #fff;
+    background: linear-gradient(120deg, #1580b6, #0f6a99);
+    border-radius: 50%;
+    box-shadow: 0 8px 22px -8px rgba(21, 128, 182, .8);
+    transition: width .35s ease, border-radius .35s ease;
+}
+
+.creator-badge__tg svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.creator-badge__tg-label {
+    max-width: 0;
+    overflow: hidden;
+    font-size: .85rem;
+    font-weight: 700;
+    white-space: nowrap;
+    opacity: 0;
+    transition: max-width .35s ease, opacity .3s ease;
+}
+
+.creator-badge:hover .creator-badge__tg,
+.creator-badge:focus-within .creator-badge__tg {
+    width: auto;
+    padding-inline: .8rem;
+    border-radius: 999px;
+    gap: .4rem;
+}
+
+.creator-badge:hover .creator-badge__tg-label,
+.creator-badge:focus-within .creator-badge__tg-label {
+    max-width: 9rem;
+    opacity: 1;
+}
+
+.creator-badge__close {
+	width: 28px; height: 28px; font-size: 1.2rem; line-height: 1; color: var(--color-muted); cursor: pointer;
+	background: transparent; border: 0; border-radius: 50%; transition: background .2s, color .2s;
+}
+.creator-badge__close:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 10%, transparent); }
+
+@media (max-width: 600px) {
+	.creator-badge { inset-block-end: .75rem; inset-inline-end: .75rem; }
+	.creator-badge__text small { display: none; }
+}
+
+/* کارت اعتبار فوتر */
+.footer-credit {
+	position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem;
+	margin-top: 3.5rem; padding: 1.5rem 1.75rem; backdrop-filter: blur(10px);
+	background: linear-gradient(135deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .02));
+	border: 1px solid rgba(255, 255, 255, .1); border-radius: 24px;
+}
+.footer-credit__who { display: flex; align-items: center; gap: 1rem; }
+.footer-credit .creator-badge__avatar { width: 54px; height: 54px; font-size: 1.35rem; box-shadow: 0 0 0 4px rgba(255, 255, 255, .08); }
+.footer-credit strong { display: block; font-size: 1.05rem; color: #fff; }
+.footer-credit p { margin: .2rem 0 0; max-width: 46ch; font-size: .9rem; }
+
+.btn--telegram { color: #fff; background: linear-gradient(120deg, #1580b6, #0f6a99); box-shadow: 0 10px 30px -10px rgba(21, 128, 182, .75); }
+.btn--telegram:hover { color: #fff; background: linear-gradient(120deg, #1a8fc9, #1280b3); box-shadow: 0 16px 40px -10px rgba(21, 128, 182, .9); }
+
+/* کارت صفحه تماس */
+.info-item--creator {
+	border-color: color-mix(in srgb, #229ed9 40%, var(--color-border));
+	background: linear-gradient(135deg, color-mix(in srgb, #229ed9 9%, var(--card)), var(--card));
+}
+.info-item--creator .why-item__icon { background: linear-gradient(135deg, #229ed9, #1580b6); }
+.info-item--creator p { margin-bottom: .75rem; }

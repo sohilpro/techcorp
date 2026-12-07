@@ -57,6 +57,15 @@ get_template_part( 'template-parts/page-header', null, [
 					</div>
 				</div>
 			<?php endforeach; ?>
+			<?php $me = tc_creator(); ?>
+			<div class="info-item info-item--creator reveal" style="--d:.35s">
+				<div class="why-item__icon"><?php echo tc_icon( 'telegram', 22 ); // phpcs:ignore ?></div>
+				<div>
+					<h3>سازنده این سایت</h3>
+					<p>این وب‌سایت نمونه‌کار <bdi dir="ltr"><?php echo esc_html( $me['name'] ); ?></bdi> است. برای سفارش پروژه وردپرسی مستقیم در تلگرام پیام بدهید.</p>
+					<a class="service-card__more" href="<?php echo esc_url( tc_creator_url() ); ?>" target="_blank" rel="noopener noreferrer">گفتگو در تلگرام <?php echo tc_icon( 'arrow-up-left', 18 ); // phpcs:ignore ?></a>
+				</div>
+			</div>
 		</div>
 
 	</div>

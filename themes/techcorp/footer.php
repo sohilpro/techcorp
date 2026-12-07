@@ -1,6 +1,11 @@
 </main>
 
-<?php $org = tc_org(); ?>
+<?php
+$org = tc_org();
+$me  = tc_creator();
+$tg  = tc_creator_url();
+$ini = mb_strtoupper( mb_substr( $me['name'], 0, 1 ) );
+?>
 <footer class="site-footer">
 	<div class="container">
 		<div class="footer-top">
@@ -35,6 +40,20 @@
 			<a class="to-top" href="#top" aria-label="بازگشت به بالای صفحه"><?php echo tc_icon( 'arrow-up', 20 ); // phpcs:ignore ?></a>
 		</div>
 
+		<div class="footer-credit">
+			<div class="footer-credit__who">
+				<span class="creator-badge__avatar" aria-hidden="true"><?php echo esc_html( $ini ); ?></span>
+				<div>
+					<strong>طراحی و توسعه: <bdi dir="ltr"><?php echo esc_html( $me['name'] ); ?></bdi></strong>
+					<p>طراح و توسعه‌دهنده وردپرس؛ برای ساخت سایتی مثل این در تلگرام پیام بدهید.</p>
+				</div>
+			</div>
+			<a class="btn btn--telegram" href="<?php echo esc_url( $tg ); ?>" target="_blank" rel="noopener noreferrer">
+				<?php echo tc_icon( 'telegram', 18 ); // phpcs:ignore ?>
+				گفتگو در تلگرام <bdi dir="ltr">@<?php echo esc_html( ltrim( $me['telegram'], '@' ) ); ?></bdi>
+			</a>
+		</div>
+
 		<div class="site-footer__mark" aria-hidden="true">NEXATECH</div>
 
 		<div class="site-footer__bottom">
@@ -43,6 +62,21 @@
 		</div>
 	</div>
 </footer>
+
+<aside class="creator-badge" id="creator-badge" aria-label="سازنده سایت">
+	<a class="creator-badge__main" href="<?php echo esc_url( $tg ); ?>" target="_blank" rel="noopener noreferrer">
+		<span class="creator-badge__avatar" aria-hidden="true"><?php echo esc_html( $ini ); ?></span>
+		<span class="creator-badge__text">
+			<small>طراحی و توسعه توسط</small>
+			<strong><?php echo esc_html( $me['name'] ); ?></strong>
+		</span>
+		<span class="creator-badge__tg">
+			<?php echo tc_icon( 'telegram', 18 ); // phpcs:ignore ?>
+			<span class="creator-badge__tg-label">پیام در تلگرام</span>
+		</span>
+	</a>
+	<button class="creator-badge__close" type="button" aria-label="بستن">×</button>
+</aside>
 
 <?php wp_footer(); ?>
 </body>

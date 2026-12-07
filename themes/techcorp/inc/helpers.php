@@ -48,6 +48,7 @@ function tc_icon( string $name, int $size = 24 ): string {
 		'moon'          => '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',
 		'arrow-up'      => '<line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/>',
 		'arrow-up-left' => '<line x1="17" y1="17" x2="7" y2="7"/><polyline points="17 7 7 7 7 17"/>',
+		'telegram' => '<line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>',
 	];
 	if ( ! isset( $icons[ $name ] ) ) {
 		return '';
@@ -305,4 +306,16 @@ function tc_line_chart( array $rows, string $unit = '', string $title = '' ): st
 	</figure>
 	<?php
 	return (string) ob_get_clean();
+}
+
+/** اطلاعات سازنده سایت */
+function tc_creator(): array {
+	return [
+		'name'     => 'sohilpro',
+		'telegram' => 'sohilpro', // آیدی تلگرام، بدون @
+	];
+}
+
+function tc_creator_url(): string {
+	return 'https://t.me/' . rawurlencode( ltrim( tc_creator()['telegram'], '@' ) );
 }

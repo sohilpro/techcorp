@@ -120,6 +120,7 @@ add_action( 'wp_head', 'tc_seo_head', 5 );
 
 function tc_seo_head(): void {
 	echo '<meta name="theme-color" content="#0b1220">' . "\n";
+	echo '<meta name="author" content="' . esc_attr( tc_creator()['name'] ) . '">' . "\n";
 
 	if ( ! has_site_icon() ) {
 		$svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#g)"/><path d="M20 46V18l24 28V18" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -207,6 +208,7 @@ function tc_schema( string $title, string $desc, string $url, ?array $image ): v
 		'name'            => $org['name'],
 		'inLanguage'      => 'fa-IR',
 		'publisher'       => [ '@id' => $org_id ],
+		'creator'         => [ '@type' => 'Person', 'name' => tc_creator()['name'], 'sameAs' => [ tc_creator_url() ] ],
 		'potentialAction' => [
 			'@type'       => 'SearchAction',
 			'target'      => [ '@type' => 'EntryPoint', 'urlTemplate' => $home . '?s={search_term_string}' ],
